@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="自分のWindows PCを安全に見守るPCScopeダッシュボード" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/static/icon-192.png" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <title>PCScope</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main id="login-view" class="login-shell">
+      <section class="login-card glass-panel">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <p class="eyebrow">PRIVATE PC MONITOR</p>
+        <h1>PCScope</h1>
+        <p class="login-copy">デスクトップの状態を、スマホから安全に確認。</p>
+        <form id="login-form">
+          <label for="password">閲覧パスワード</label>
+          <div class="password-row">
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <button id="password-toggle" class="icon-button" type="button" aria-label="パスワードを表示">表示</button>
+          </div>
+          <button class="primary-button full-width" type="submit">ダッシュボードを開く</button>
+          <p id="login-error" class="form-error" role="alert"></p>
+        </form>
+        <p class="privacy-note">認証情報はこのサーバー以外へ送信されません。</p>
+      </section>
+    </main>
+
+    <div id="app-view" class="app-shell" hidden>
+      <aside class="sidebar glass-panel">
+        <div class="brand-row">
+          <div class="brand-mark small" aria-hidden="true"><span></span></div>
+          <div><strong>PCScope</strong><small id="app-version">v—</small></div>
+        </div>
+        <nav aria-label="メインメニュー">
+          <button class="nav-item active" type="button"><span>◫</span>ダッシュボード</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button id="install-button" class="secondary-button" type="button" hidden>スマホに追加</button>
+          <button id="logout-button" class="text-button" type="button">ログアウト</button>
+          <p>本人のPCだけで使用してください</p>
+        </div>
+      </aside>
+
+      <main class="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">LIVE SYSTEM OVERVIEW</p>
+            <h1>ダッシュボード</h1>
+          </div>
+          <label class="device-select-wrap">
+            <span>監視するPC</span>
+            <select id="device-select" aria-label="監視するPC"></select>
+          </label>
+        </header>
+
+        <section id="empty-state" class="empty-state glass-panel" hidden>
+          <div class="empty-icon">＋</div>
+          <h2>PCエージェントを待っています</h2>
+          <p>Windows PCにエージェントを導入すると、ここに自動で表示されます。</p>
+        </section>
+
+        <div id="dashboard-content">
+          <section class="device-hero glass-panel">
+            <div class="device-identity">
+              <div class="device-glyph" aria-hidden="true"><span></span></div>
+              <div>
+                <div class="status-line"><span id="online-dot" class="status-dot"></span><span id="online-text">確認中</span></div>
+                <h2 id="device-name">Windows PC</h2>
+                <p id="device-platform">—</p>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <div class="last-update"><span>最終更新</span><strong id="last-update">—</strong></div>
+              <button id="screen-button" class="primary-button" type="button">画面を見る</button>
+            </div>
+          </section>
+
+          <section class="metric-grid" aria-label="現在の性能">
+            <article class="metric-card glass-panel accent-cyan">
+              <div class="metric-head"><span>CPU</span><i>演算</i></div>
+              <strong id="cpu-value">—</strong>
+              <div class="meter"><span id="cpu-meter"></span></div>
+            </article>
+            <article class="metric-card glass-panel accent-violet">
+              <div class="metric-head"><span>GPU</span><i>描画</i></div>
+              <strong id="gpu-value">—</strong>
+              <div class="meter"><span id="gpu-meter"></span></div>
+              <small id="gpu-detail">温度 —</small>
+            </article>
+            <article class="metric-card glass-panel accent-blue">
+              <div class="metric-head"><span>メモリ</span><i>RAM</i></div>
+              <strong id="memory-value">—</strong>
+              <div class="meter"><span id="memory-meter"></span></div>
+            </article>
+            <article class="metric-card glass-panel accent-green">
+              <div class="metric-head"><span>今日の使用時間</span><i>ACTIVE</i></div>
+              <strong id="screen-time-value">—</strong>
+              <small id="activity-detail">入力状態 —</small>
+            </article>
+            <article class="metric-card glass-panel">
+              <div class="metric-head"><span>現在の起動時間</span><i>UPTIME</i></div>
+              <strong id="uptime-value">—</strong>
+              <small id="boot-time-detail">起動 —</small>
+            </article>
+            <article class="metric-card glass-panel">
+              <div class="metric-head"><span>起動回数</span><i>BOOTS</i></div>
+              <strong id="boot-count-value">—</strong>
+              <small>導入後に記録した回数</small>
+            </article>
+            <article class="metric-card glass-panel metric-wide">
+              <div class="metric-head"><span>ディスク</span><i>DISK I/O</i></div>
+              <div class="split-values"><div><small>読み込み</small><strong id="disk-read-value">—</strong></div><div><small>書き込み</small><strong id="disk-write-value">—</strong></div></div>
+            </article>
+            <article class="metric-card glass-panel metric-wide">
+              <div class="metric-head"><span>Wi-Fi</span><i id="wifi-name">NETWORK</i></div>
+              <div class="split-values"><div><small>受信</small><strong id="wifi-rx-value">—</strong></div><div><small>送信</small><strong id="wifi-tx-value">—</strong></div></div>
+              <small id="wifi-signal">信号強度 —</small>
+            </article>
+          </section>
+
+          <section class="chart-grid">
+            <article class="chart-card glass-panel">
+              <div class="section-head"><div><p class="eyebrow">LAST 60 MINUTES</p><h3>CPU / GPU / メモリ</h3></div><div class="legend"><span class="cyan">CPU</span><span class="violet">GPU</span><span class="blue">RAM</span></div></div>
+              <canvas id="performance-chart" height="230" aria-label="CPU、GPU、メモリ使用率の履歴"></canvas>
+            </article>
+            <article class="chart-card glass-panel">
+              <div class="section-head"><div><p class="eyebrow">TRANSFER RATE</p><h3>ディスク / Wi-Fi</h3></div><div class="legend"><span class="green">読込</span><span class="amber">書込</span><span class="cyan">受信</span></div></div>
+              <canvas id="io-chart" height="230" aria-label="ディスクとネットワーク転送速度の履歴"></canvas>
+            </article>
+          </section>
+
+          <section class="usage-card glass-panel">
+            <div class="section-head"><div><p class="eyebrow">LAST 14 DAYS</p><h3>スクリーンタイム</h3></div><strong id="usage-total">—</strong></div>
+            <div id="usage-bars" class="usage-bars" aria-label="14日間の使用時間"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="screen-dialog" class="screen-dialog">
+      <div class="screen-toolbar">
+        <div><span class="live-pill">LIVE</span><strong id="screen-device-name">PC画面</strong></div>
+        <div><span id="screen-status">接続中…</span><button id="screen-close" class="secondary-button" type="button">閉じる</button></div>
+      </div>
+      <div class="screen-stage">
+        <img id="screen-image" alt="共有中のPC画面" />
+        <div id="screen-placeholder"><span class="spinner"></span><p>PC側の共有許可を確認しています</p></div>
+      </div>
+      <p class="screen-notice">共有中はPC側に赤い表示が出ます。遠隔操作・音声取得・キー入力記録は行いません。</p>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

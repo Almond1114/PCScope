@@ -1,0 +1,13 @@
+{
+  "server_url": "https://pcscope.example.com",
+  "agent_key": "CHANGE_ME_WITH_THE_SERVER_AGENT_KEY",
+  "device_name": "My Desktop",
+  "sample_interval": 2,
+  "idle_threshold_seconds": 300,
+  "allow_screen_stream": false,
+  "allow_insecure_http": false,
+  "screen_fps": 2,
+  "screen_quality": 62,
+  "max_screen_width": 1280
+}
+

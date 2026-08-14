@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version tag
+        run: test "v$(cat VERSION)" = "$GITHUB_REF_NAME"
+      - name: Build Windows agent package
+        run: |
+          mkdir -p dist/agent
+          cp agent/pcscope_agent.py agent/requirements.txt agent/config.example.json dist/agent/
+          cp agent/install-agent.ps1 agent/update-agent.ps1 agent/uninstall-agent.ps1 dist/agent/
+          cp VERSION dist/agent/VERSION
+          cd dist/agent
+          zip -9 ../pcscope-agent-windows.zip *
+          cd ..
+          sha256sum pcscope-agent-windows.zip > pcscope-agent-windows.zip.sha256
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/pcscope-agent-windows.zip dist/pcscope-agent-windows.zip.sha256 --generate-notes --verify-tag

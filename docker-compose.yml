@@ -1,0 +1,16 @@
+services:
+  server:
+    build: .
+    container_name: pcscope-server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PCSCOPE_DB_PATH: /data/pcscope.db
+    ports:
+      - "8787:8787"
+    volumes:
+      - pcscope-data:/data
+
+volumes:
+  pcscope-data:
+

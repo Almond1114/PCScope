@@ -1,0 +1,6 @@
+mss>=10,<11
+Pillow>=11,<13
+psutil>=7,<8
+pystray>=0.19.5,<0.20
+websockets>=15,<17
+
