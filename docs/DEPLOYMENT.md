@@ -25,6 +25,14 @@ HTTPでは通信が暗号化されません。この方法は信頼できる自�
 
 変更後は`docker compose up -d`でサーバーを再作成します。
 
+## Renderで外出先接続を試す
+
+リポジトリのREADMEにある「Deploy to Render」ボタンから、`render.yaml`を使って無料Webサービスを作成できます。初回作成時に`PCSCOPE_VIEWER_PASSWORD`へ10文字以上の強いパスワードを設定してください。エージェントキーとセッション秘密値はRenderが自動生成します。
+
+デプロイ完了後、RenderのEnvironment画面で`PCSCOPE_AGENT_KEY`を確認します。監視するPCで`install-agent.ps1`をもう一度実行し、`-ServerUrl`をRenderのHTTPS URL、`-AgentKey`をRenderの値へ変更します。公開URLでは`-AllowInsecureHttp`を付けません。
+
+Renderの無料Webサービスはローカルファイルが一時保存です。再デプロイ、再起動、スピンダウンでSQLite履歴が消えるため、この構成は動作テスト用です。無料サービスは15分間HTTPリクエストまたはWebSocketメッセージがないと停止し、次の接続時に再起動します。本運用では永続ディスクまたは外部データベースを使用してください。
+
 ## Windowsエージェント
 
 ダウンロードした`agent`フォルダーでPowerShellを開きます。画面共有なしなら次の形です。

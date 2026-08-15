@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: pcscope-almond1114
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PORT
+        value: "8787"
+      - key: PCSCOPE_VIEWER_PASSWORD
+        sync: false
+      - key: PCSCOPE_AGENT_KEY
+        generateValue: true
+      - key: PCSCOPE_SESSION_SECRET
+        generateValue: true
+      - key: PCSCOPE_COOKIE_SECURE
+        value: "true"
+      - key: PCSCOPE_RETENTION_DAYS
+        value: "14"
+      - key: PCSCOPE_DB_PATH
+        value: /data/pcscope.db

@@ -60,6 +60,14 @@ flowchart TD
 
 詳しいLAN・HTTPS・スマホ導入は[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)、安全設計は[docs/SECURITY.md](docs/SECURITY.md)を参照してください。
 
+## Renderへワンクリック導入
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FAlmond1114%2FPCScope)
+
+ボタンを押してRenderへログインし、`PCSCOPE_VIEWER_PASSWORD`に10文字以上の強い閲覧パスワードを入力すると、HTTPS対応のPCScopeサーバーを作成できます。`PCSCOPE_AGENT_KEY`と`PCSCOPE_SESSION_SECRET`はRenderが自動生成します。デプロイ後はRenderのEnvironment画面で`PCSCOPE_AGENT_KEY`を確認し、Windowsエージェントの`-ServerUrl`を発行された`https://...onrender.com` URLへ変更してください。
+
+無料Webサービスのローカルファイルは一時保存です。再デプロイ、再起動、スピンダウン時にSQLite履歴が消えるため、無料構成は外出先接続の動作テスト用です。継続利用では永続ディスクまたは外部データベースへ移行してください。
+
 ## 更新しやすい構成
 
 - `backend/`、`agent/`、`static/`を分離し、片側だけ更新可能
